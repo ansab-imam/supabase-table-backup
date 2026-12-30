@@ -19,6 +19,8 @@ export function toCsv(rows, columns = columnsOf(rows)) {
 }
 
 export function parseCsv(text) {
+  // Excel and some editors save UTF-8 with a byte order mark, which would end up in the first column name.
+  if (text.startsWith('\uFEFF')) text = text.slice(1);
   const records = [];
   let row = [];
   let field = '';

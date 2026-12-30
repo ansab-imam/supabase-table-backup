@@ -193,3 +193,8 @@ test('key never appears in error messages from the API', async (t) => {
   const err = await exportTables(client, { tables: ['x'], out: await tmp() }).catch((e) => e);
   assert.ok(!redact(err.message, key).includes(key));
 });
+
+test('CSV parsing ignores a byte order mark, so the first column keeps its name', () => {
+  assert.deepEqual(parseCsv('\uFEFFid,name\r\n1,Sam\r\n'), [{ id: '1', name: 'Sam' }]);
+  assert.deepEqual(parseCsv('\uFEFF"id",name\r\n1,Sam\r\n'), [{ id: '1', name: 'Sam' }]);
+});

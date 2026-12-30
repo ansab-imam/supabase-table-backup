@@ -117,7 +117,7 @@ backups/
 }
 ```
 
-Timestamps are UTC and use dashes instead of colons so folder names are valid on Windows. CSV files use RFC 4180 quoting with CRLF line endings; JSON and array columns are written as JSON text.
+Timestamps are UTC and use dashes instead of colons so folder names are valid on Windows. CSV files use RFC 4180 quoting with CRLF line endings, and a UTF-8 byte order mark (added by Excel) is ignored on restore; JSON and array columns are written as JSON text.
 
 ## Scheduling with GitHub Actions
 
